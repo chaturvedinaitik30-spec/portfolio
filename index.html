@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naitik Sharma | AI & ML Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #05070a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --accent-primary: #8b5cf6;
+            /* Violet */
+            --accent-secondary: #06b6d4;
+            /* Cyan */
+            --text-white: #ffffff;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.15) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            padding: 1px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        .hero-badge span {
+            background: var(--bg-dark);
+            padding: 8px 24px;
+            border-radius: 50px;
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 24px;
+            letter-spacing: -3px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #a78bfa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .btn-main {
+            background: var(--text-white);
+            color: var(--bg-dark);
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--glass-border);
+            color: var(--text-white);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-secondary);
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        /* --- Creative Section Grid --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-label {
+            color: var(--accent-secondary);
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- Skills Styling --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            transition: 0.3s;
+        }
+
+        .pill:hover {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+
+        /* --- Projects Creative Layout --- */
+        .project-card {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .project-card h4 {
+            font-size: 1.8rem;
+            letter-spacing: -1px;
+        }
+
+        .project-status {
+            font-size: 0.75rem;
+            color: var(--accent-secondary);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* --- Education Banner --- */
+        .edu-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .edu-year {
+            font-size: 2rem;
+            font-weight: 800;
+            opacity: 0.3;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .edu-flex {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            h1 {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="hero-badge">
+                <span>Available for Internship</span>
+            </div>
+            <h1>I'm Naitik <span>Sharma.</span></h1>
+            <p class="hero-desc">
+                Engineering student at <strong>Manav Rachna University</strong>.
+                Focusing on the convergence of code, data, and Artificial Intelligence.
+            </p>
+            <div class="social-row">
+                <a href="https://github.com/chaturvedinaitik30-spec" class="btn btn-main" target="_blank">Github</a>
+                <a href="https://www.linkedin.com/in/naitik-sharma-3b5236377" class="btn btn-outline"
+                    target="_blank">LinkedIn</a>
+            </div>
+        </header>
+
+        <section>
+            <span class="section-label">Technical Stack</span>
+            <div class="skills-grid">
+                <div class="glass-card skill-item">
+                    <h3>Programming</h3>
+                    <div class="tags-container">
+                        <span class="pill">Python 3</span>
+                        <span class="pill">C Language</span>
+                        <span class="pill">HTML5 / CSS3</span>
+                    </div>
+                </div>
+                <div class="glass-card skill-item">
+                    <h3>AI & Math</h3>
+                    <div class="tags-container">
+                        <span class="pill">NumPy</span>
+                        <span class="pill">Pandas</span>
+                        <span class="pill">ML Calculus</span>
+                        <span class="pill">Statistics</span>
+                    </div>
+                </div>
+                <div class="glass-card skill-item">
+                    <h3>Tools</h3>
+                    <div class="tags-container">
+                        <span class="pill">Git</span>
+                        <span class="pill">VS Code</span>
+                        <span class="pill">Linux Bash</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-label">Selected Projects</span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
+
+                <div class="glass-card project-card">
+                    <span class="project-status">Featured Repository</span>
+                    <h4>Core Logic Utilities</h4>
+                    <p style="color: var(--text-dim);">Deep implementation of data structures and memory management
+                        using C, focused on system-level performance.</p>
+                    <a href="https://github.com/chaturvedinaitik30-spec" target="_blank"
+                        style="color: white; text-decoration: none; font-weight: 800; font-size: 0.8rem;">EXPLORE CODE
+                        →</a>
+                </div>
+
+                <div class="glass-card project-card">
+                    <span class="project-status">Active Development</span>
+                    <h4>Responsive AI UI</h4>
+                    <p style="color: var(--text-dim);">Modern web interfaces designed specifically for visualizing
+                        machine learning datasets and model metrics.</p>
+                    <a href="https://github.com/chaturvedinaitik30-spec" target="_blank"
+                        style="color: white; text-decoration: none; font-weight: 800; font-size: 0.8rem;">VIEW LIVE
+                        →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <span class="section-label">Education</span>
+            <div class="glass-card edu-flex">
+                <div>
+                    <h3 style="font-size: 1.5rem;">B.Tech CSE (AI & ML)</h3>
+                    <p style="color: var(--accent-secondary); font-weight: 700;">Manav Rachna University</p>
+                </div>
+                <div class="edu-year">2025-29</div>
+            </div>
+        </section>
+
+        <section style="text-align: center;">
+            <div class="glass-card"
+                style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Let's Connect.</h2>
+                <p style="margin-bottom: 30px; color: var(--text-dim);">Currently open to collaborations and tech
+                    discussions.</p>
+                <a href="mailto:chaturvedinaitik30@gmail.com" class="btn btn-main">chaturvedinaitik30@gmail.com</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed by Naitik Sharma &copy; 2024. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+
+</html>
